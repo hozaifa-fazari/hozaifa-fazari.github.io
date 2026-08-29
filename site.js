@@ -107,6 +107,90 @@ observeAll();
 window.__observeReveal = observeAll;
 
 /* ------------------------------------------------------------
+   AUTO-MATTE for the selected-work cards
+   Same rule as the work grid: if a portrait crop would throw away
+   more than half the image, contain it instead of butchering it.
+   Self-correcting — swap in a portrait frame later and the card
+   goes back to filling on its own.
+   ------------------------------------------------------------ */
+function caseFit(img){
+  var frame = img.closest('.case-card__media');
+  if (!frame || !img.naturalWidth) return;
+  var r = frame.getBoundingClientRect();
+  if (!r.height) return;
+  var native = img.naturalWidth / img.naturalHeight;
+  var target = r.width / r.height;
+  var lost = 1 - Math.min(native, target) / Math.max(native, target);
+  frame.classList.toggle('contain', lost > 0.5);
+}
+function caseFitAll(){ document.querySelectorAll('.case-card__media img').forEach(caseFit); }
+document.querySelectorAll('.case-card__media img').forEach(function(im){
+  im.complete ? caseFit(im) : im.addEventListener('load', function(){ caseFit(im); }, {once:true});
+});
+window.addEventListener('load', caseFitAll);
+window.addEventListener('resize', function(){
+  clearTimeout(window._cft); window._cft = setTimeout(caseFitAll, 150);
+});
+
+/* ------------------------------------------------------------
+   COUNT-UP — runs every time the block enters the viewport,
+   not just the first time. Scroll past it and back, it counts again.
+
+   Only plain figures animate. A range or an estimate (24-32 hrs,
+   1-2, ~3 hrs) is shown as written — counting an estimate up from
+   zero would imply a precision it does not have.
+   ------------------------------------------------------------ */
+var COUNTABLE = /^(\d+)(\D*)$/;
+
+function armCounter(el){
+  var m = COUNTABLE.exec(el.textContent.trim());
+  if (!m) return null;
+  return { el: el, target: +m[1], pad: m[1].length, suffix: m[2] || '' };
+}
+
+function renderCount(c, value){
+  c.el.textContent = String(value).padStart(c.pad, '0') + c.suffix;
+}
+
+function runCount(c, delay){
+  if (reduce){ renderCount(c, c.target); return; }
+  renderCount(c, 0);
+  var DUR = 1000;                       /* the hero tier of the ladder */
+  var t0 = null;
+  function tick(now){
+    if (t0 === null) t0 = now;
+    var k = Math.min(1, (now - t0) / DUR);
+    var eased = 1 - Math.pow(1 - k, 3);
+    renderCount(c, Math.round(c.target * eased));
+    if (k < 1) c._raf = requestAnimationFrame(tick);
+  }
+  setTimeout(function(){ c._raf = requestAnimationFrame(tick); }, delay);
+}
+
+document.querySelectorAll('.numbers').forEach(function(block){
+  var counters = [].slice.call(block.querySelectorAll('.num__v'))
+                   .map(armCounter).filter(Boolean);
+  if (!counters.length) return;
+
+  var running = false;
+  var io2 = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if (en.isIntersecting && !running){
+        running = true;
+        counters.forEach(function(c, i){ runCount(c, i * 60); });   /* 60ms stagger */
+      } else if (!en.isIntersecting && en.intersectionRatio === 0 && running){
+        running = false;
+        counters.forEach(function(c){
+          if (c._raf) cancelAnimationFrame(c._raf);
+          renderCount(c, 0);          /* reset so it counts again on the way back */
+        });
+      }
+    });
+  }, {threshold:[0, 0.35]});
+  io2.observe(block);
+});
+
+/* ------------------------------------------------------------
    HERO — a cut-in, not a fade. 1000ms, staggered 60ms.
    ------------------------------------------------------------ */
 document.querySelectorAll('.hero__lines .ln i').forEach(function(el, i){

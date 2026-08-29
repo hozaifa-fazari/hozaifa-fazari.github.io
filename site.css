@@ -340,6 +340,23 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;}
   transition:transform var(--t-sec) var(--ease);
 }
 .case-card:hover .case-card__media img{transform:scale(1.04);}
+
+/* AUTO-MATTE — same doctrine the work grid uses.
+   An image whose native shape would lose more than half of itself to a
+   portrait crop is contained instead of butchered. The documentary's
+   institutional credit plate is 16:9 with a logo hard against each edge;
+   cropping it to 3:4 takes the middle and beheads both marks.
+   Contained and inset, it reads as a deliberate credit plate. */
+.case-card__media.contain{background:var(--panel);}
+.case-card__media.contain img{
+  object-fit:contain;
+  padding:clamp(14px,4%,26px);
+}
+.case-card__media.contain::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  box-shadow:inset 0 0 0 1px var(--line-soft);
+}
+.case-card:hover .case-card__media.contain img{transform:scale(1.02);}
 .case-card__lane{
   position:absolute;z-index:3;left:10px;top:10px;
   font-family:var(--mono);font-size:8.5px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;
