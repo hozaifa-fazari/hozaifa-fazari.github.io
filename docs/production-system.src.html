@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex,nofollow">
+<title>The Production System — A 12-Page Breakdown</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   THE PRODUCTION SYSTEM — print source
+   Rendered to PDF with headless Chrome. A4 portrait.
+   Same tokens as the site: one accent per page, marigold is
+   interaction/emphasis, scope teal is measurement only.
+   ============================================================ */
+:root{
+  --ink:#070809; --panel:#0E1116; --line:#21272F; --line-soft:#171C23;
+  --bone:#EFEBE2; --muted:#868D97; --muted-2:#5C636D;
+  --marigold:#F0A32E; --scope:#56B6AD;
+  --display:'Big Shoulders Display',Impact,sans-serif;
+  --body:'Manrope',system-ui,sans-serif;
+  --mono:'JetBrains Mono',Consolas,monospace;
+}
+@page{ size:A4 portrait; margin:0; }
+*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+html,body{margin:0;padding:0;background:var(--ink);}
+body{font-family:var(--body);color:var(--bone);font-size:10pt;line-height:1.6;-webkit-font-smoothing:antialiased;}
+
+.page{
+  position:relative;width:210mm;height:297mm;padding:22mm 20mm 18mm;
+  background:var(--ink);overflow:hidden;page-break-after:always;
+  display:flex;flex-direction:column;
+}
+.page:last-child{page-break-after:auto;}
+
+/* running head + folio */
+.rh{
+  position:absolute;top:11mm;left:20mm;right:20mm;
+  display:flex;justify-content:space-between;
+  font-family:var(--mono);font-size:6.5pt;font-weight:600;
+  letter-spacing:.22em;text-transform:uppercase;color:var(--muted-2);
+}
+.folio{
+  position:absolute;bottom:11mm;left:20mm;right:20mm;
+  display:flex;justify-content:space-between;align-items:baseline;
+  font-family:var(--mono);font-size:6.5pt;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--muted-2);
+  border-top:1px solid var(--line-soft);padding-top:3mm;
+}
+.folio b{color:var(--marigold);font-weight:600;}
+
+h1.big{
+  font-family:var(--body);font-weight:300;font-size:34pt;line-height:1.0;
+  letter-spacing:-.02em;text-transform:uppercase;margin:0;
+}
+h1.big b{font-weight:600;display:block;}
+h1.big i{font-style:normal;color:var(--muted);display:block;}
+
+h2{
+  font-family:var(--display);font-weight:800;text-transform:uppercase;
+  font-size:30pt;line-height:.9;letter-spacing:-.01em;margin:0 0 6mm;
+}
+h3{
+  font-family:var(--mono);font-size:8pt;font-weight:600;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--marigold);margin:0 0 3mm;
+}
+p{margin:0 0 4mm;max-width:62ch;color:var(--muted);}
+p b{color:var(--bone);font-weight:600;}
+p.lead{font-size:12pt;line-height:1.5;color:var(--bone);font-weight:300;max-width:52ch;}
+.small{font-size:8.5pt;line-height:1.65;}
+
+.eyebrow{
+  font-family:var(--mono);font-size:7.5pt;font-weight:600;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--muted-2);margin:0 0 4mm;
+}
+.rule{height:1px;background:var(--line);margin:6mm 0;}
+
+/* two-column decision block, same as the case studies */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line-soft);border:1px solid var(--line-soft);margin:5mm 0;}
+.split>div{background:var(--ink);padding:6mm;}
+.split .lbl{font-family:var(--mono);font-size:7pt;font-weight:600;letter-spacing:.16em;text-transform:uppercase;margin:0 0 3mm;}
+.split .a .lbl{color:var(--muted-2);}
+.split .b{border-left:1px solid var(--marigold);}
+.split .b .lbl{color:var(--marigold);}
+.split p{font-size:8.5pt;margin:0 0 2.5mm;max-width:none;}
+.split .b p{color:var(--bone);}
+
+/* numbers */
+.nums{display:grid;grid-template-columns:repeat(2,1fr);gap:7mm 6mm;margin:5mm 0;}
+.nums .v{font-family:var(--mono);font-weight:600;font-size:26pt;line-height:.7;color:var(--scope);letter-spacing:-.02em;}
+.nums .l{display:block;margin-top:4mm;padding-top:2.5mm;border-top:1px solid var(--line);
+  font-family:var(--mono);font-size:6.5pt;font-weight:500;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);line-height:1.5;}
+.note{
+  font-family:var(--mono);font-size:7pt;line-height:1.7;letter-spacing:.05em;
+  text-transform:uppercase;color:var(--muted-2);border-left:1px solid var(--line);
+  padding-left:4mm;margin-top:5mm;
+}
+
+/* ledger */
+.ledger{border:1px solid var(--line-soft);margin:5mm 0;}
+.ledger div{display:grid;grid-template-columns:1fr auto;gap:4mm;padding:3.2mm 5mm;
+  border-bottom:1px solid var(--line-soft);
+  font-family:var(--mono);font-size:7.5pt;letter-spacing:.12em;text-transform:uppercase;}
+.ledger div:last-child{border-bottom:0;}
+.ledger dt{color:var(--muted-2);margin:0;}
+.ledger dd{margin:0;color:var(--bone);text-align:right;}
+.ledger .gate{color:var(--marigold);font-weight:600;}
+
+/* stage header */
+.stage{display:flex;align-items:baseline;gap:5mm;margin-bottom:5mm;}
+.stage .n{font-family:var(--mono);font-size:44pt;font-weight:600;line-height:.7;color:var(--line);letter-spacing:-.04em;}
+.stage .t h2{margin:0;font-size:26pt;}
+.stage .t .g{font-family:var(--mono);font-size:7pt;font-weight:600;letter-spacing:.16em;text-transform:uppercase;margin-top:2.5mm;}
+.gate-h{color:var(--marigold);}
+.gate-s{color:var(--muted-2);}
+
+ul{margin:0 0 4mm;padding-left:5mm;color:var(--muted);}
+li{margin-bottom:2.2mm;}
+li b{color:var(--bone);font-weight:600;}
+
+.grow{flex:1;}
+.cover-mark{font-family:var(--display);font-size:16pt;font-weight:900;letter-spacing:.02em;}
+.tagline{font-family:var(--mono);font-size:8pt;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);line-height:1.9;}
+</style>
+</head>
+<body>
+
+<!-- ========================= 01 COVER ========================= -->
+<section class="page">
+  <div class="rh"><span>Hozaifa Fazari</span><span>Alexandria · Remote worldwide</span></div>
+  <div class="grow" style="display:flex;flex-direction:column;justify-content:center">
+    <p class="eyebrow">A 12-page breakdown</p>
+    <h1 class="big">The<b>Production</b><i>System</i></h1>
+    <div class="rule" style="margin:9mm 0"></div>
+    <p class="tagline">
+      AI-assisted post-production<br>
+      with a human approval gate<br>
+      at every stage.
+    </p>
+  </div>
+  <div class="grow" style="flex:0"></div>
+  <p class="small" style="max-width:56ch;color:var(--muted-2)">
+    This document describes how the work gets made — what is automated, what never is, and
+    where a person has to sign before anything moves. It names no software and prints no code,
+    because neither is the thing you are buying.
+  </p>
+  <div class="folio"><span class="cover-mark">HF</span><span>2026 Edition</span></div>
+</section>
+
+<!-- ======================== 02 SUMMARY ======================== -->
+<section class="page">
+  <div class="rh"><span>The Production System</span><span>01 · Summary</span></div>
+  <h2>The one-<br>page version</h2>
+  <p class="lead">Speed is not the product. The product is what the speed buys back: more
+     passes on the parts that need a person.</p>
+  <div class="rule"></div>
+  <p>Post-production splits cleanly into two halves that most studios treat as one. There is
+     the mechanical half — ingest, organisation, transcription, assembly passes, repetitive
+     keyframing, cue placement, caption timing, render and delivery. It rewards consistency and
+     punishes fatigue. Then there is the half that is a judgement call: what the film is about,
+     which take carries the moment, where the cut lands, what gets cut entirely.</p>
+  <p><b>I automated the first half and refused to automate the second.</b> Between them sits an
+     approval gate that a person has to pass, on every project, every time.</p>
+  <p>That is the whole design. Everything in the following pages is a consequence of it.</p>
+
+  <div class="split">
+    <div class="a">
+      <p class="lbl">The common approach</p>
+      <p>Pick a side. Either hand-build everything and become the bottleneck, or automate the
+         chain end to end and hand over something nobody can adjust after delivery.</p>
+    </div>
+    <div class="b">
+      <p class="lbl">What this does instead</p>
+      <p>Generate the mechanical construction so it is fast and re-derivable. Keep every
+         creative decision human and gated.</p>
+      <p>Nothing advances because a process finished. It advances because it was signed off.</p>
+    </div>
+  </div>
+  <div class="folio"><span>Human decision, machine speed</span><span>Page <b>02</b> / 12</span></div>
+</section>
+
+<!-- ========================= 03 SPLIT ========================= -->
+<section class="page">
+  <div class="rh"><span>The Production System</span><span>02 · The split</span></div>
+  <h2>What moves,<br>what waits</h2>
+  <p>The line is drawn by one test: <b>does the task reward consistency, or does it reward
+     taste?</b> Consistency work is delegated. Taste work is not.</p>
+
+  <div class="split">
+    <div class="a">
+      <p class="lbl">The system handles</p>
+      <p>Ingest and organisation.</p>
+      <p>Transcription and the speech map.</p>
+      <p>Assembly passes.</p>
+      <p>Repetitive keyframing and expression-driven motion.</p>
+      <p>Sound-cue placement.</p>
+      <p>Caption timing.</p>
+      <p>Render, master and delivery.</p>
+    </div>
+    <div class="b">
+      <p class="lbl">I handle</p>
+      <p>What the film is about.</p>
+      <p>Which take carries the moment.</p>
+      <p>Where the cut lands, and what gets cut entirely.</p>
+      <p>The grade.</p>
+      <p>Whether a piece of motion is doing structural work or just decorating.</p>
+      <p>Whether the thing is honest to the people inside it.</p>
+    </div>
+  </div>
+
+  <h3>The gates</h3>
+  <dl class="ledger">
+    <div><dt>Brief lock</dt><dd class="gate">Human</dd></div>
+    <div><dt>Assembly &amp; passes</dt><dd>System</dd></div>
+    <div><dt>Cut &amp; structure</dt><dd class="gate">Human gate · hard stop</dd></div>
+    <div><dt>Grade &amp; motion</dt><dd>System, then human</dd></div>
+    <div><dt>Sound design</dt><dd class="gate">Human gate · hard stop</dd></div>
+    <div><dt>Master &amp; delivery</dt><dd>System</dd></div>
+    <div><dt>Sign-off</dt><dd class="gate">Human</dd></div>
+  </dl>
+  <div class="folio"><span>Consistency is delegated. Taste is not.</span><span>Page <b>03</b> / 12</span></div>
+</section>
+
+<!-- ======================== 04 STAGE 01 ======================== -->
+<section class="page">
+  <div class="rh"><span>The Production System</span><span>03 · Stage 01</span></div>
+  <div class="stage">
+    <div class="n">01</div>
+    <div class="t"><h2>Lock the<br>brief</h2><div class="g gate-h">Human · sets the spec</div></div>
+  </div>
+  <p class="lead">The stage that decides how much the project will cost in revisions, before a
+     single frame is touched.</p>
+  <p>Requirements are pinned first: who it is for, where it will actually be watched, how long
+     it runs, and — the question most briefs skip — <b>what the film must not do</b>. A
+     conference floor, a phone held one-handed and a sales suite are three different films.
+     That decides pacing before anything reaches a timeline.</p>
+  <p>This is also where the honest conversation happens about whether generation belongs in the
+     project at all. Where footage can be shot, shooting it is better, and I will say so.</p>
+
+  <h3>Why this stage exists</h3>
+  <div class="nums">
+    <div><span class="v">1-2</span><span class="l">Revision rounds when the brief is locked first</span></div>
+    <div><span class="v">3-5</span><span class="l">Revision rounds without it</span></div>
+  </div>
+  <p class="small">A system that runs fast on a wrong brief produces the wrong thing faster.
+     Everything downstream is only as good as this stage, which is why it is the one stage that
+     cannot be delegated to anything.</p>
+  <div class="folio"><span>Stage 01 · Lock the brief</span><span>Page <b>04</b> / 12</span></div>
+</section>
+
+<!-- ======================== 05 STAGE 02 ======================== -->
+<section class="page">
+  <div class="rh"><span>The Production System</span><span>04 · Stage 02</span></div>
+  <div class="stage">
+    <div class="n">02</div>
+    <div class="t"><h2>Assemble</h2><div class="g gate-s">System · reviewed by me</div></div>
+  </div>
+  <p class="lead">Timings come from what was actually said, not from a grid.</p>
+  <p>Material is ingested, organised and transcribed, and a rough assembly is built against a
+     measured speech map of the audio. That distinction matters more than it sounds: when
+     timings are interpolated rather than measured, pauses consume caption time and everything
+     drifts late after a breath. Anchoring to speech removes an entire class of correction
+     later.</p>
+  <p>Every element is named and grouped by function rather than left as a numbered stack. That
+     is not tidiness for its own sake — it is what makes the project openable by someone else,
+     which is the difference between a deliverable and a dependency on me.</p>
+
+  <h3>What you receive at the end</h3>
+  <ul class="small">
+    <li><b>Live, editable project files.</b> Live keyframes, expressions and effects. Nothing
+        baked, nothing flattened.</li>
+    <li><b>Captions delivered live, not burned in</b> — so copy can be revised or translated
+        without a re-render.</li>
+    <li><b>Named, grouped layers</b> so any element can be located by anyone who opens the
+        project.</li>
+    <li><b>Sound sources cleared for commercial use</b> with no attribution obligation and no
+        library subscription carried forward.</li>
+  </ul>
+  <div class="folio"><span>Stage 02 · Assemble</span><span>Page <b>05</b> / 12</span></div>
+</section>
+
+<!-- ======================== 06 STAGE 03 ======================== -->
+<section class="page">
+  <div class="rh"><span>The Production System</span><span>05 · Stage 03</span></div>
+  <div class="stage">
+    <div class="n">03</div>
+    <div class="t"><h2>Cut</h2><div class="g gate-h">Human gate · hard stop</div></div>
+  </div>
+  <p class="lead">The system does not get a vote here, and never has.</p>
+  <p>Structure, rhythm, what stays and what goes. This is the stage that decides whether the
+     film works, and it is the one thing no amount of automation improves — because the
+     question it answers is not "what is in the footage" but "what is this about".</p>
+
+  <div class="split">
+    <div class="a">
+      <p class="lbl">A machine cuts</p>
+      <p>In the order it was spoken. Trims the silence. Keeps the parts with words in them.</p>
+    </div>
+    <div class="b">
+      <p class="lbl">A person cuts</p>
+      <p>Hook first — the sharpest line moves to frame one even when it was said halfway
+         through the take. What was said first is rarely what should be heard first.</p>
+      <p>Trims land on breath rather than on a grid.</p>
+      <p>And silence gets left in on the beats that earn it. Restraint is the part a machine
+         will never volunteer.</p>
+    </div>
+  </div>
+
+  <h3>The pacing rule</h3>
+  <p class="small">Openings are measured, not felt. A piece that opens cold, spikes once and
+     then coasts will lose the viewer regardless of how good the ending is. The working target
+     is that <b>the first third carries at least 35% of the piece's total visual change</b>.
+     Open hot, then hold.</p>
+  <div class="folio"><span>Stage 03 · Cut</span><span>Page <b>06</b> / 12</span></div>
+</section>
+
+<!-- ======================== 07 STAGE 04 ======================== -->
+<section class="page">
+  <div class="rh"><span>The Production System</span><span>06 · Stage 04</span></div>
+  <div class="stage">
+    <div class="n">04</div>
+    <div class="t"><h2>Grade &amp;<br>motion</h2><div class="g gate-s">System, then human</div></div>
+  </div>
+  <p class="lead">Correction before grade. Grade before motion. Each stage finishes properly
+     instead of compensating for the last one.</p>
+  <p>Correction comes first and separately — casts neutralised and skin returned to a
+     believable range <b>before</b> any look is applied. Skipping straight to a look preset is
+     the most common shortcut in short-form work, and it is why so much of it shares the same
+     slightly wrong colour.</p>
+  <p>Looks are built as <b>portable colour transforms</b>, not baked adjustments, so the grade
+     travels to the next project with that client instead of being trapped in one timeline.
+     After the first project, a client has a look rather than a one-off.</p>
+
+  <h3>Depth is graded, not faked</h3>
+  <p class="small">Where a piece layers graphics against a person, the separation is carried by
+     the grade itself — background pushed cold and down, subject held warm and protected —
+     rather than by a drop shadow imitating depth. Ambient state sits <b>behind</b> the
+     subject, occluded by their silhouette; asserted facts sit in front. Captions are always in
+     front, because legibility wins over effect every time.</p>
+
+  <h3>Motion has to perform</h3>
+  <p class="small">Graphics fire on hooks, key figures and calls to action, driven off real
+     timings. Nothing animates because a gap appeared. If an element is not doing structural
+     work, it does not ship — that restraint is the difference between motion design and
+     decoration.</p>
+  <div class="folio"><span>Stage 04 · Grade &amp; motion</span><span>Page <b>07</b> / 12</span></div>
+</section>
+
+<!-- ======================== 08 STAGE 05 ======================== -->
+<section class="page">
+  <div class="rh"><span>The Production System</span><span>07 · Stage 05</span></div>
+  <div class="stage">
+    <div class="n">05</div>
+    <div class="t"><h2>Sound &amp;<br>master</h2><div class="g gate-h">Human gate · hard stop</div></div>
+  </div>
+  <p class="lead">Sound is designed against picture, not dropped from a pack.</p>
+  <p>Cues are placed individually and mixed against the cut. On a recent identity build that
+     meant <b>nine designed cues</b> for an eleven-second sting; on a competition film it meant
+     <b>more than twenty</b>, each one placed against a specific visual event rather than
+     selected from a library folder.</p>
+  <p>Each cue sits on its own named layer carrying its own timing and level — never merged,
+     never pre-flattened — so any single hit can be moved, muted or rebalanced later without
+     disturbing the rest of the mix.</p>
+
+  <h3>Frequency discipline</h3>
+  <p class="small">Cues are slotted so that exactly one layer owns the low end, and transients
+     are staggered slightly rather than stacked, so hits read as separate events instead of
+     smearing into one. This is the difference between a mix that feels designed and one that
+     feels loud.</p>
+
+  <h3>Then it masters</h3>
+  <p class="small">Delivery specs, encode and hand-off are mechanical and fully delegated —
+     but only after this gate has been passed by a person.</p>
+  <div class="folio"><span>Stage 05 · Sound &amp; master</span><span>Page <b>08</b> / 12</span></div>
+</section>
+
+<!-- ====================== 09 REFERENCES ======================= -->
+<section class="page">
+  <div class="rh"><span>The Production System</span><span>08 · Method</span></div>
+  <h2>How a look<br>gets specified</h2>
+  <p class="lead">"Make it feel like this" is not a brief. It becomes one by being measured.</p>
+  <p>When a reference is supplied, it is analysed rather than admired. Every frame is measured
+     numerically — where the cuts fall, average shot length, how change is distributed across
+     the running time, how the luma and palette move — before anyone forms an opinion about
+     it.</p>
+  <p>That produces something a reference alone cannot: <b>a target you can hit and then check
+     against</b>. "Faster" becomes a shot-length figure. "It should grab you" becomes a
+     distribution of change across the first third. "Warmer" becomes a palette ramp.</p>
+
+  <div class="split">
+    <div class="a">
+      <p class="lbl">Reference as inspiration</p>
+      <p>Watch it, form an impression, try to reproduce the impression. The result is judged
+         by argument, and revision rounds have nowhere to land.</p>
+    </div>
+    <div class="b">
+      <p class="lbl">Reference as specification</p>
+      <p>Measure it, extract numbers, build to the numbers, then verify the delivery against
+         the same measurements.</p>
+      <p>Disagreements become checkable rather than a matter of taste.</p>
+    </div>
+  </div>
+
+  <p class="small">The same discipline applies to brand assets. Where guidelines exist they are
+     followed to specification — proportion, colour and geometry untouched, so institutional
+     credit can move without breaching usage rules. Where guidelines do not exist, building
+     them is offered before the work starts rather than improvised during it.</p>
+  <div class="folio"><span>Measured, not admired</span><span>Page <b>09</b> / 12</span></div>
+</section>
+
+<!-- ======================== 10 LANGUAGE ======================= -->
+<section class="page">
+  <div class="rh"><span>The Production System</span><span>09 · Language</span></div>
+  <h2>Arabic is<br>engineering,<br>not taste</h2>
+  <p class="lead">Most Arabic captioning is a Latin template with Arabic text poured into it.
+     It is broken in ways the person who built it cannot see.</p>
+  <p>These are script mechanics, not preferences. No font update and no software version fixes
+     any of them:</p>
+  <ul>
+    <li><b>Never letter-space or track Arabic.</b> Tracking severs the cursive joins that make
+        the word a word.</li>
+    <li><b>Never italicise Arabic.</b> Emphasis has to be carried on weight, colour or size
+        instead.</li>
+    <li><b>The word is the smallest animatable unit.</b> Per-character animation is
+        structurally invalid: ligature substitution desynchronises the glyph count from the
+        text, so a character range selects the wrong glyphs.</li>
+    <li><b>Timing must be recalibrated.</b> Arabic reads roughly 15% slower than English.</li>
+  </ul>
+
+  <h3>The reading-speed target</h3>
+  <div class="nums">
+    <div><span class="v">14-17</span><span class="l">Characters per second — comfortable</span></div>
+    <div><span class="v">21+</span><span class="l">Characters per second — comprehension degrades</span></div>
+  </div>
+  <p class="small">English-calibrated automatic timing clears Arabic captions before they have
+     been read. It looks correct in a review and fails the actual viewer, which is exactly the
+     kind of error that survives to delivery.</p>
+  <p class="small"><b>Conversation in Arabic, deliverables in English</b> — or the other way
+     round. Both are native to the work here, not just to the meeting.</p>
+  <div class="folio"><span>Script mechanics, not preferences</span><span>Page <b>10</b> / 12</span></div>
+</section>
+
+<!-- ========================= 11 COST ========================== -->
+<section class="page">
+  <div class="rh"><span>The Production System</span><span>10 · Operational</span></div>
+  <h2>What it<br>costs</h2>
+  <p class="lead">In time, not money. Read the note under the figures before using them for
+     anything.</p>
+
+  <div class="nums">
+    <div><span class="v">~3 hrs</span><span class="l">A 90-second recruitment edit, full review included — on the current system</span></div>
+    <div><span class="v">24-32 hrs</span><span class="l">The same edit, built by hand</span></div>
+    <div><span class="v">1-2</span><span class="l">Revision rounds when the brief is locked first</span></div>
+    <div><span class="v">3-5</span><span class="l">Revision rounds without it</span></div>
+  </div>
+
+  <p class="note">
+    Estimated on the current system build. The 3-hour figure is a projection, not a stopwatch
+    reading — the system reached its current form after the project shipped.
+  </p>
+
+  <div class="rule"></div>
+  <p class="small">That note is in this document deliberately. A number without its conditions
+     is a marketing claim, and you have no way to check it. A number with its conditions is
+     something you can hold me to — which is the only kind worth printing.</p>
+  <p class="small"><b>Pricing.</b> Every project is priced after I understand what it actually
+     needs. A proposal follows within 48 hours of the call.</p>
+  <div class="folio"><span>Figures are estimates and labelled as estimates</span><span>Page <b>11</b> / 12</span></div>
+</section>
+
+<!-- ======================== 12 LIMITS ========================= -->
+<section class="page">
+  <div class="rh"><span>The Production System</span><span>11 · Limits &amp; 12 · Start</span></div>
+  <h2>What it<br>is not</h2>
+  <p>Stated plainly, because the alternative is you finding out later.</p>
+  <ul>
+    <li><b>Not a render farm you send a brief to.</b> If the brief is wrong, the system
+        produces the wrong thing faster. Stage 01 exists because of this.</li>
+    <li><b>Not a substitute for coverage.</b> Where footage can be shot, shooting it is better.
+        Generation earns its place when the material genuinely cannot exist — a product with no
+        sample, a scene that cannot be reshot.</li>
+    <li><b>Not proven at volume yet.</b> It reached its current form in August 2026. I am not
+        going to tell you it has shipped a hundred projects, because it has not.</li>
+    <li><b>Not a reason to hire me.</b> The work is. The system is why the work arrives in
+        hours rather than weeks, and why the third revision costs what the first one did.</li>
+  </ul>
+
+  <div class="rule"></div>
+
+  <h3>Where to start</h3>
+  <p>A 20-minute call. Tell me what you are making, and I will tell you honestly whether I am
+     the right person for it. If I am not, I will say so on that call rather than after your
+     deposit.</p>
+
+  <dl class="ledger">
+    <div><dt>Book a call</dt><dd>calendly.com/hozaifafazari2</dd></div>
+    <div><dt>Email</dt><dd>hozaifafazari2@gmail.com</dd></div>
+    <div><dt>Phone</dt><dd>+20 113 076 9872</dd></div>
+    <div><dt>The work</dt><dd>hozaifa-fazari.github.io</dd></div>
+    <div><dt>Based</dt><dd>Alexandria, Egypt · GMT+2</dd></div>
+  </dl>
+
+  <p class="small" style="margin-top:6mm;color:var(--muted-2)">
+    Hozaifa Fazari — story-first video editor and post-production director. Documentary,
+    brand film and short-form post-production, from pre-production to final master.
+  </p>
+  <div class="folio"><span class="cover-mark">HF</span><span>Page <b>12</b> / 12</span></div>
+</section>
+
+</body>
+</html>
