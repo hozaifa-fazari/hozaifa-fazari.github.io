@@ -183,14 +183,47 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;}
   position:relative;display:inline-block;color:inherit;
   transition:color var(--t-hover) var(--ease);
 }
-.h-link::after{
-  content:"";position:absolute;left:0;right:0;bottom:.08em;
-  height:.05em;background:var(--marigold);opacity:.3;
-  transition:opacity var(--t-hover) var(--ease);
+
+/* The pointer mark.
+   It hangs in the page's own left margin rather than above the word.
+   That matters: in the end-slate heading the caps of TALK clear the
+   apostrophe of LET'S above them by 0.2px — measured off the real font
+   ink, not the line box — so there is no room overhead. Both lines
+   start at the same x, so anything at a negative x sits in the margin,
+   beside the line above and never on it. Identical placement on every
+   instance, which is the point. */
+.h-link{
+  /* Sized off the viewport, not off the heading. The two headings are
+     different sizes (132px vs 180px at the top of their clamps), so an
+     em-based mark would render visibly bigger on one than the other.
+     Driving every offset off --mark itself keeps the two marks
+     identical in size, gap and rise at every width. */
+  --mark:clamp(12px,1.15vw,18px);
 }
+.h-link__mark{
+  position:absolute;
+  right:100%;                            /* entirely left of the word */
+  margin-right:calc(var(--mark) * .34);
+  top:calc(var(--mark) * -.34);
+  width:var(--mark);height:var(--mark);
+  color:var(--marigold);
+  pointer-events:none;
+  transition:transform var(--t-hover) var(--ease);
+}
+.h-link:hover .h-link__mark,
+.h-link:focus-visible .h-link__mark{
+  transform:translate(calc(var(--mark) * -.14), calc(var(--mark) * -.14));
+}
+
 .h-link:hover,.h-link:focus-visible{color:var(--marigold);}
-.h-link:hover::after,.h-link:focus-visible::after{opacity:1;}
 .h-link:focus-visible{outline-offset:6px;}
+
+@media (max-width:520px){
+  /* the page margin is only 18px down here — tuck the mark in so it
+     never rides the edge of the screen */
+  .h-link{--mark:12px;}
+  .h-link__mark{margin-right:calc(var(--mark) * .2);}
+}
 
 /* ============================================================
    5. BUTTONS
