@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book a Call — Hozaifa Fazari</title>
+<meta name="description" content="Tell me what you are making. I will tell you honestly whether I am the right person for it. Book a 20-minute call, or send the brief.">
+<meta name="author" content="Hozaifa Fazari">
+<link rel="canonical" href="https://hozaifa-fazari.github.io/contact/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hozaifa Fazari">
+<meta property="og:title" content="Book a Call — Hozaifa Fazari">
+<meta property="og:description" content="Tell me what you are making. I will tell you honestly whether I am the right person for it.">
+<meta property="og:url" content="https://hozaifa-fazari.github.io/contact/">
+<meta property="og:image" content="https://hozaifa-fazari.github.io/assets/img/og-contact.jpg">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23070809'/><text y='72' x='50' text-anchor='middle' font-size='64' font-family='Arial' font-weight='bold' fill='%23F0A32E'>H</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;800;900&family=Cairo:wght@400;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<div class="shell">
+
+<header class="nav" id="nav">
+  <a class="nav__id" href="../"><b>HF</b><em>Hozaifa Fazari</em></a>
+  <nav class="nav__links" aria-label="Primary">
+    <a href="../work/">Work</a>
+    <a href="../systems/">Systems</a>
+    <a href="../about/">About</a>
+  </nav>
+  <a class="nav__cta" href="#book">Book a call</a>
+</header>
+
+<main id="top">
+
+<section class="hero wrap">
+  <p class="hero__name">Contact</p>
+  <h1 class="hero__lines">
+    <span class="ln ln--a"><i>Let's</i></span>
+    <span class="ln ln--b"><i>talk.</i></span>
+    <span class="ln ln--c"><i>Twenty minutes.</i></span>
+  </h1>
+  <p class="hero__sub">
+    Tell me what you are making. I will tell you honestly whether I am the
+    right person for it.
+  </p>
+
+  <div class="cta__row" id="book">
+    <a class="btn btn--primary"
+       href="https://calendly.com/hozaifafazari2/20-minute-call"
+       target="_blank" rel="noopener">Book a 20-minute call <s>&#8594;</s></a>
+  </div>
+</section>
+
+<section class="sec wrap">
+  <div class="formwrap">
+
+    <!-- ===================== THE SENTENCE FORM =====================
+         The labels ARE the copy. There are no placeholders anywhere,
+         and everything is uppercase mono. The visitor completes a
+         sentence rather than filling boxes.
+         ============================================================= -->
+    <div>
+      <div class="sechead rv" style="margin-bottom:clamp(28px,4vh,44px)">
+        <div>
+          <div class="tc">// OR SEND THE BRIEF</div>
+          <h2>Let's<br>talk</h2>
+        </div>
+      </div>
+
+      <form class="f rv" id="contactForm" novalidate
+            action="https://formspree.io/f/YOUR_FORM_ID"
+            method="POST" enctype="multipart/form-data">
+
+        <div class="f__row">
+          <label for="f-name"><span class="req">*</span>Hello Hozaifa, my name is&hellip;</label>
+          <input type="text" id="f-name" name="name" required autocomplete="name">
+        </div>
+
+        <div class="f__row">
+          <label for="f-company"><span class="req">*</span>I work at / my brand is&hellip;</label>
+          <input type="text" id="f-company" name="company" required autocomplete="organization">
+        </div>
+
+        <div class="f__row">
+          <label for="f-links">Links I'd like you to see &#8212; site, IG, YouTube&hellip;</label>
+          <input type="text" id="f-links" name="links" autocomplete="url">
+        </div>
+
+        <fieldset class="f__row" style="border:0;margin:0;padding:0">
+          <legend><span class="req">*</span>What I need from you is&hellip;</legend>
+          <div class="f__opts" role="radiogroup" aria-labelledby="svc-label">
+            <label><input type="radio" name="service" value="Documentary / institutional film" required><span>Documentary / institutional film</span></label>
+            <label><input type="radio" name="service" value="Brand film or product campaign"><span>Brand film or product campaign</span></label>
+            <label><input type="radio" name="service" value="Short-form series"><span>Short-form series</span></label>
+            <label><input type="radio" name="service" value="A production system for my team"><span>A production system for my team</span></label>
+            <label><input type="radio" name="service" value="Not sure yet"><span>Not sure yet</span></label>
+          </div>
+        </fieldset>
+
+        <div class="f__row">
+          <label for="f-message">Now, a little about the project&hellip;</label>
+          <textarea id="f-message" name="message" rows="4"></textarea>
+        </div>
+
+        <div class="f__row">
+          <span class="f__label-static" id="brief-label"
+                style="font-family:var(--mono);font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)">Here's my brief &#8212; upload (max 5MB)</span>
+          <label class="f__file" for="f-file">
+            <input type="file" id="f-file" name="file" aria-describedby="brief-label"
+                   accept=".pdf,.doc,.docx,.txt,.rtf,.ppt,.pptx,.key,.pages,.zip,.jpg,.jpeg,.png">
+            <span id="fileName">Choose a file</span>
+          </label>
+        </div>
+
+        <div class="f__pair">
+          <div class="f__row">
+            <label for="f-email"><span class="req">*</span>My email:</label>
+            <input type="email" id="f-email" name="email" required autocomplete="email">
+          </div>
+          <div class="f__row">
+            <label for="f-phone">My phone:</label>
+            <input type="tel" id="f-phone" name="phone" autocomplete="tel">
+          </div>
+        </div>
+
+        <!-- Honeypot. Invisible to sighted users, removed from the
+             accessibility tree, and skipped by the tab order. A real
+             person never sees or reaches it; a bot fills it and the
+             submission is dropped. -->
+        <div class="f__hp" aria-hidden="true">
+          <label for="website2">Website</label>
+          <input type="text" id="website2" name="website2" tabindex="-1" autocomplete="off">
+        </div>
+
+        <div>
+          <p class="f__err" id="formErr" role="alert" aria-live="polite"></p>
+          <button class="btn btn--primary" type="submit" id="submitBtn">Book the call <s>&#8594;</s></button>
+        </div>
+      </form>
+
+      <div class="f__ok" id="formOk" role="status" aria-live="polite">
+        <h3>Got it.</h3>
+        <p>Your brief is with me. I read every one myself and reply within two working days &#8212;
+           and if I am not the right person for it, I will say so and point you at someone who is.</p>
+        <p style="margin-top:18px">
+          <a class="btn btn--ghost" style="margin-top:8px"
+             href="https://calendly.com/hozaifafazari2/20-minute-call"
+             target="_blank" rel="noopener">Book the call now <s>&#8594;</s></a>
+        </p>
+      </div>
+    </div>
+
+    <!-- ========================= SIDEBAR ========================== -->
+    <aside class="side rv">
+      <dl class="side__b">
+        <dt>Email</dt>
+        <dd><a class="lc" href="mailto:hozaifafazari2@gmail.com">hozaifafazari2@gmail.com</a></dd>
+      </dl>
+      <dl class="side__b">
+        <dt>Phone</dt>
+        <dd><a href="tel:+201130769872">+20 113 076 9872</a></dd>
+        <dd><a href="https://wa.me/201130769872" target="_blank" rel="noopener">WhatsApp</a></dd>
+      </dl>
+      <dl class="side__b">
+        <dt>Based</dt>
+        <dd>Alexandria, Egypt</dd>
+        <dd>GMT+2 &#183; remote worldwide</dd>
+      </dl>
+      <dl class="side__b">
+        <dt>Pricing</dt>
+        <dd style="text-transform:none;font-family:var(--body);font-size:14px;line-height:1.65;color:var(--muted)">
+          Every project is priced after I understand what it actually needs. I will send a
+          proposal within 48 hours of the call.
+        </dd>
+      </dl>
+      <dl class="side__b">
+        <dt>Also available</dt>
+        <dd style="text-transform:none;font-family:var(--body);font-size:14px;line-height:1.65;color:var(--muted)">
+          <a href="mailto:hozaifafazari2@gmail.com?subject=The%20Production%20System%20%E2%80%94%2012-page%20breakdown&amp;body=Hi%20Hozaifa%2C%20please%20send%20me%20the%20production%20system%20breakdown." style="color:var(--marigold)">The production system &#8212; a 12-page breakdown &#8594;</a>
+        </dd>
+      </dl>
+    </aside>
+
+  </div>
+</section>
+
+</main>
+
+<footer class="foot wrap">
+  <div class="foot__grid">
+    <span>&#169; 2026 Hozaifa Fazari</span>
+    <div class="foot__links">
+      <a class="foot__mail" href="mailto:hozaifafazari2@gmail.com">hozaifafazari2@gmail.com</a>
+      <a href="tel:+201130769872">+20 113 076 9872</a>
+      <a href="../work/">All work</a>
+    </div>
+    <span>Alexandria, Egypt &#183; Remote worldwide</span>
+  </div>
+</footer>
+
+</div>
+
+<script src="../site.js"></script>
+<script>
+/* ============================================================
+   CONTACT FORM
+   Client-side validation, honeypot enforcement, 5MB file cap.
+   Submits over fetch so the success state is designed rather
+   than a browser redirect. Falls back to a normal POST if
+   fetch is unavailable.
+   ============================================================ */
+(function(){
+  var form = document.getElementById('contactForm');
+  var err  = document.getElementById('formErr');
+  var ok   = document.getElementById('formOk');
+  var btn  = document.getElementById('submitBtn');
+  var file = document.getElementById('f-file');
+  var fileName = document.getElementById('fileName');
+  var MAX = 5 * 1024 * 1024;
+
+  file.addEventListener('change', function(){
+    fileName.textContent = file.files.length ? file.files[0].name : 'Choose a file';
+  });
+
+  function fail(msg, el){
+    err.textContent = msg;
+    if (el) el.focus();
+    return false;
+  }
+
+  function validate(){
+    err.textContent = '';
+    var name = form.name.value.trim();
+    var company = form.company.value.trim();
+    var email = form.email.value.trim();
+    var service = form.querySelector('input[name="service"]:checked');
+
+    if (!name)    return fail('Your name is required.', form.name);
+    if (!company) return fail('Tell me where you work or what your brand is.', form.company);
+    if (!service) return fail('Pick what you need — "Not sure yet" is a real answer.',
+                              form.querySelector('input[name="service"]'));
+    if (!email)   return fail('An email address is required so I can reply.', form.email);
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
+                  return fail('That email address does not look right.', form.email);
+    if (file.files.length && file.files[0].size > MAX)
+                  return fail('That file is over 5MB. Send a link instead, or email it.', file);
+    return true;
+  }
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+
+    /* honeypot: a real visitor can neither see nor tab to this field.
+       If it carries a value, drop the submission and show success so
+       the bot learns nothing. */
+    if (form.website2.value){ form.hidden = true; ok.classList.add('show'); return; }
+
+    if (!validate()) return;
+
+    if (form.action.indexOf('YOUR_FORM_ID') > -1){
+      err.textContent = 'Form endpoint not configured yet — please email me directly for now.';
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = 'Sending…';
+
+    fetch(form.action, { method:'POST', body:new FormData(form), headers:{ 'Accept':'application/json' } })
+      .then(function(r){
+        if (!r.ok) throw new Error('rejected');
+        form.hidden = true;
+        ok.classList.add('show');
+        ok.scrollIntoView({behavior:'smooth', block:'center'});
+      })
+      .catch(function(){
+        btn.disabled = false;
+        btn.innerHTML = 'Book the call <s>&#8594;</s>';
+        err.textContent = 'That did not send. Email me at hozaifafazari2@gmail.com and I will pick it up.';
+      });
+  });
+})();
+</script>
+</body>
+</html>

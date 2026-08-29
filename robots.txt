@@ -1,0 +1,5 @@
+# Hozaifa Fazari — portfolio
+User-agent: *
+Allow: /
+
+Sitemap: https://hozaifa-fazari.github.io/sitemap.xml
