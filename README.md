@@ -145,18 +145,33 @@ Files must be shared as **"Anyone with the link — Viewer"** or the embedded
 player shows a permission error. Paste only the file ID into `D("…")`.
 Re-check these once per update cycle — the permission gets revoked silently.
 
-## Things wired but waiting on you
+## Deferred to a later version
+
+Three finished sections are written, styled and verified, but held back until
+the material or the permission exists. Each one is real markup inside an HTML
+comment with a `RESERVED` header explaining what unblocks it. **Publishing any
+of them means deleting two comment markers — nothing else.**
 
 | What | Where | Needs |
 |---|---|---|
-| Reel section | `index.html`, section 02 | `assets/video/reel-2026.mp4` + `.webm` + `.jpg`, then delete the comment markers |
-| Sanousi quote | `index.html` s.07 and `work/sanousi/` | his written permission. Ships verbatim, typos intact |
+| Reel section | `index.html`, section 02 | `assets/video/reel-2026.mp4` + `.webm` + `.jpg` |
+| Sanousi quote | `index.html` s.07 and `work/sanousi/` | his written permission. Ships verbatim, typos intact — do not correct them |
 | Caritas quote | `work/hand-by-hand/` | written confirmation from the Alexandria sector manager |
-| Form delivery | `contact/index.html` | replace `YOUR_FORM_ID` in the form `action` with your Formspree ID |
-| Production System PDF | `/systems` + `/contact` | currently an email request; swap for a file link when the PDF exists |
 
-Each reserved block is a real, finished section inside an HTML comment. Publishing
-means deleting two comment markers — nothing else.
+Do not "tidy these up" by deleting them. They are the next version's content.
+
+## Booking — read before editing Calendly
+
+The site's booking link is **`calendly.com/hozaifafazari2/20-minute-call`**.
+
+That event has its **own** availability schedule — Africa/Cairo, Sunday to
+Thursday, 10:00–19:00 — not the account's default "Working hours" schedule.
+Editing "Working hours" in the Calendly UI will therefore **not** change what
+visitors to this site can book. To change the site's bookable hours, edit the
+availability on the 20-minute event itself.
+
+The default schedule still has Thursday off and Saturday on, which is inverted
+for an Egyptian week. That only affects the older 30-minute event.
 
 ## Notes
 

@@ -1,0 +1,7 @@
+# nothing generated lives in this repo — everything committed is deployable.
+# listed only to keep OS and editor noise out of a static-site deploy.
+Thumbs.db
+ehthumbs.db
+desktop.ini
+.DS_Store
+*.swp
