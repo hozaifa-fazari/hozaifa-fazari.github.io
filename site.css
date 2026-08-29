@@ -202,27 +202,34 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;}
 }
 .h-link__mark{
   position:absolute;
-  right:100%;                            /* entirely left of the word */
-  margin-right:calc(var(--mark) * .34);
-  top:calc(var(--mark) * -.34);
+  /* Corner-exact. right:100% puts the mark's right edge on the word's
+     left edge; bottom:100% puts its bottom edge on the word's cap line.
+     Its bottom-right corner therefore lands on the word's top-left
+     corner, with no hand-tuned offsets.
+
+     That works because the cap top sits within half a pixel of the box
+     top on both headings - measured +0.26px on the section heading and
+     -0.40px on the end slate. The tight leading (.86 and .82) is what
+     puts them on the same line, so one rule serves both. */
+  right:100%;
+  bottom:100%;
   width:var(--mark);height:var(--mark);
   color:var(--marigold);
   pointer-events:none;
   transition:transform var(--t-hover) var(--ease);
 }
+/* the dart points away from the word, so the nudge travels the same way */
 .h-link:hover .h-link__mark,
 .h-link:focus-visible .h-link__mark{
-  transform:translate(calc(var(--mark) * -.14), calc(var(--mark) * -.14));
+  transform:translate(calc(var(--mark) * -.16), calc(var(--mark) * -.16));
 }
 
 .h-link:hover,.h-link:focus-visible{color:var(--marigold);}
 .h-link:focus-visible{outline-offset:6px;}
 
 @media (max-width:520px){
-  /* the page margin is only 18px down here — tuck the mark in so it
-     never rides the edge of the screen */
+  /* the page margin is only 18px down here, and the mark hangs into it */
   .h-link{--mark:12px;}
-  .h-link__mark{margin-right:calc(var(--mark) * .2);}
 }
 
 /* ============================================================
