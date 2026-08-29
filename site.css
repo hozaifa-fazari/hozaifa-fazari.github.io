@@ -168,6 +168,30 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;}
 .sechead p{margin:0;max-width:44ch;color:var(--muted);font-size:14.5px;line-height:1.7;}
 .sechead .tc{font-family:var(--mono);font-size:10px;color:var(--muted-2);letter-spacing:.14em;}
 
+/* ------------------------------------------------------------
+   A WORD INSIDE A HEADING THAT IS ALSO A LINK
+   Marigold is the language of interaction sitewide, so an
+   interactive word in a display heading earns the accent.
+
+   The hairline is always there, at low opacity, so the link is
+   discoverable without hovering — a link nobody can see is not a
+   link. Interaction brings it to full and pulls the word to
+   marigold. Sized in em so it tracks the heading's clamp.
+   Only colour and opacity move, both on the 200ms hover tier.
+   ------------------------------------------------------------ */
+.h-link{
+  position:relative;display:inline-block;color:inherit;
+  transition:color var(--t-hover) var(--ease);
+}
+.h-link::after{
+  content:"";position:absolute;left:0;right:0;bottom:.08em;
+  height:.05em;background:var(--marigold);opacity:.3;
+  transition:opacity var(--t-hover) var(--ease);
+}
+.h-link:hover,.h-link:focus-visible{color:var(--marigold);}
+.h-link:hover::after,.h-link:focus-visible::after{opacity:1;}
+.h-link:focus-visible{outline-offset:6px;}
+
 /* ============================================================
    5. BUTTONS
    ============================================================ */
