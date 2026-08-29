@@ -174,7 +174,7 @@ function openCase(i, opener){
   var stage;
   if (p.drive){
     stage = '<div class="mstage ' + p.stage + '"><iframe src="' + p.drive +
-            '" allow="autoplay; fullscreen" allowfullscreen title="' + strip(p.title) + '"></iframe></div>' +
+            '" allow="autoplay; fullscreen" title="' + strip(p.title) + '"></iframe></div>' +
             '<div class="mstage__note"><span>Streaming via Google Drive &#8212; if the player doesn\'t load, open it directly</span>' +
             '<a class="openbtn" href="' + p.drive.replace('/preview','/view') +
             '" target="_blank" rel="noopener">Watch on Drive &#8599;</a></div>';

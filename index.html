@@ -87,17 +87,22 @@
 </section>
 
 <!-- ============================ 02 REEL ============================
-     Explicit play button. Muted until the visitor asks for sound.
-     Never autoplays with audio.
+     RESERVED — waiting on the reel file itself.
 
-     The section removes itself if the reel file is not present, so
-     the page never ships a broken player. Drop a reel at
-     assets/video/reel-2026.mp4 (+ .webm + .jpg poster) and it appears.
-     ================================================================ -->
-<section class="sec wrap" id="reel" hidden>
+     Explicit play button, muted until the visitor asks for sound,
+     never autoplays with audio. Fully built and styled; it is not in
+     the live page only because there is no reel to put in it, and a
+     player pointing at a missing file logs a 404 on every visit.
+
+     TO PUBLISH: drop three files into assets/video/
+         reel-2026.mp4   reel-2026.webm   reel-2026.jpg  (poster)
+     then delete the comment markers around the block below.
+     Nothing else to change.
+
+<section class="sec wrap" id="reel">
   <div class="sechead rv">
     <div>
-      <div class="tc">// 02 — REEL</div>
+      <div class="tc">// 02 &#8212; REEL</div>
       <h2>The<br>Reel</h2>
     </div>
     <p>One cut, two minutes. If it does not hold you, nothing on the rest of this page will.</p>
@@ -108,10 +113,12 @@
     <button class="reel__play" type="button" aria-label="Play the reel"><s></s></button>
   </div>
   <div class="reel__cap">
-    <span>Selected work 2021—2026</span>
+    <span>Selected work 2021&#8212;2026</span>
     <span>Sound on</span>
   </div>
 </section>
+
+     ================================================================ -->
 
 <!-- =========================== 03 NUMBERS ===========================
      Exactly four figures, and only the four public ones.
@@ -362,21 +369,5 @@
 <div class="stickycta"><a href="contact/">Book a 20-minute call &#8594;</a></div>
 
 <script src="site.js"></script>
-<script>
-/* The reel section only exists if the reel file does. Probe it once;
-   reveal on success, remove on failure. Nothing ships broken. */
-(function(){
-  var sec = document.getElementById('reel');
-  var v = document.getElementById('reelVideo');
-  if (!sec || !v) return;
-  v.addEventListener('loadedmetadata', function(){
-    sec.hidden = false;
-    if (window.__observeReveal) window.__observeReveal();
-  }, {once:true});
-  v.addEventListener('error', function(){ sec.remove(); }, {once:true});
-  v.preload = 'metadata';
-  v.load();
-})();
-</script>
 </body>
 </html>

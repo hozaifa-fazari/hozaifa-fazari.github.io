@@ -799,14 +799,19 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;}
 .f input:user-invalid,.f textarea:user-invalid{border-bottom-color:#D8433F;}
 
 .f__opts{display:flex;flex-wrap:wrap;gap:8px;border:0;margin:0;padding:0;}
-.f__opts label{
+/* the <span> is the pill, not the <label> — so the checked state is a plain
+   adjacent-sibling selector and needs no :has() support anywhere. */
+.f__opts label{display:inline-flex;cursor:pointer;position:relative;}
+.f__opts input{position:absolute;opacity:0;width:1px;height:1px;margin:0;}
+.f__opts span{
+  display:inline-block;
   border:1px solid var(--line);border-radius:100px;padding:10px 17px;
-  font-size:10.5px;letter-spacing:.12em;cursor:pointer;color:var(--muted);
+  font-family:var(--mono);font-size:10.5px;font-weight:600;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--muted);
   transition:background var(--t-hover) var(--ease),border-color var(--t-hover) var(--ease),color var(--t-hover) var(--ease);
 }
-.f__opts label:hover{border-color:var(--muted-2);color:var(--bone);}
-.f__opts input{position:absolute;opacity:0;width:1px;height:1px;}
-.f__opts input:checked + span,.f__opts label:has(input:checked){background:var(--bone);border-color:var(--bone);color:#000;font-weight:700;}
+.f__opts label:hover span{border-color:var(--muted-2);color:var(--bone);}
+.f__opts input:checked + span{background:var(--bone);border-color:var(--bone);color:#000;font-weight:700;}
 .f__opts input:focus-visible + span{outline:2px solid var(--marigold);outline-offset:3px;}
 
 .f__file{
