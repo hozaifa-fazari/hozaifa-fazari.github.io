@@ -81,6 +81,50 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;}
 }
 
 /* ============================================================
+   1b. THE TIMELINE — WebGL layer
+   A decorative canvas behind the opening of the page. It is additive
+   by construction: the markup below it is complete and readable on
+   its own, and webgl.js only ever adds .is-live when a context was
+   actually obtained. No WebGL, reduced motion, or a slow frame rate
+   all leave this collapsed to nothing.
+   ============================================================ */
+.gl{
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  opacity:0;transition:opacity var(--t-sec) var(--ease);
+  contain:layout paint;      /* not `strict` — size containment has no
+                                job on a fixed inset:0 box and only
+                                risks a zero-size measurement */
+}
+.gl.is-live.is-visible{opacity:1;}
+.gl.is-off{display:none;}
+.gl__canvas{display:block;width:100%;height:100%;}
+
+/* The scrim is what keeps the 40% negative space honest. It holds the
+   ground dark behind the type and lets the corridor read only at the
+   edges, so the headline never competes with a moving image. */
+.gl::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(120% 75% at 22% 42%, rgba(7,8,9,.97) 0%, rgba(7,8,9,.9) 34%, rgba(7,8,9,.55) 62%, rgba(7,8,9,.3) 100%),
+    linear-gradient(180deg, var(--ink) 0%, rgba(7,8,9,0) 18%, rgba(7,8,9,0) 74%, var(--ink) 100%);
+}
+
+/* content rides above the layer */
+.shell{position:relative;z-index:1;}
+.grain{z-index:9998;}
+
+@media (max-width:900px){
+  /* No corridor on a phone. webgl.js already refuses to start below
+     this width; this hides the layer too, so a desktop window dragged
+     narrow after load also drops it rather than leaving frames sitting
+     behind the headline. */
+  .gl{display:none;}
+}
+@media (prefers-reduced-motion:reduce){
+  .gl{display:none;}
+}
+
+/* ============================================================
    2. TYPE SCALE  (locked to the tokens file)
    ============================================================ */
 .mono-label{
