@@ -41,14 +41,6 @@
 </script>
 </head>
 <body>
-
-<!-- THE TIMELINE — WebGL layer.
-     Purely decorative and entirely additive: webgl.js fills this only
-     when it actually obtains a context, and removes itself on reduced
-     motion or a sustained low frame rate. The page below is complete
-     without it. -->
-<div class="gl" data-gl aria-hidden="true"></div>
-
 <div class="grain" aria-hidden="true"></div>
 
 <div class="shell">
@@ -64,9 +56,6 @@
 </header>
 
 <main id="top">
-
-<!-- the scroll range the WebGL camera travels along -->
-<div data-gl-track>
 
 <!-- ============================ 01 HERO ============================
      ONE type size across all three lines. clamp(40px, 6vw, 92px).
@@ -257,8 +246,6 @@
   </div>
 </section>
 
-</div><!-- /gl-track -->
-
 <!-- ========================== 05 CLIENTS ===========================
      Text names, not logos. Cleaner, and it avoids logo usage rights.
      ================================================================ -->
@@ -382,6 +369,5 @@
 <div class="stickycta"><a href="contact/">Book a 20-minute call &#8594;</a></div>
 
 <script src="site.js"></script>
-<script src="webgl.js"></script>
 </body>
 </html>
